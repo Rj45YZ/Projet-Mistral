@@ -15,6 +15,7 @@ export const Footer = () => (
         <div className="flex flex-col items-start gap-3 text-sm text-cream/70">
           <Link className="transition hover:text-cream" to="/">Accueil</Link>
           <Link className="transition hover:text-cream" to="/boutique">Boutique</Link>
+          <Link className="transition hover:text-cream" to="/experience">Expérience 3D</Link>
           <Link className="transition hover:text-cream" to="/#savoir-faire">Savoir-faire</Link>
           <Link className="transition hover:text-cream" to="/contact">Contact</Link>
         </div>

@@ -42,6 +42,7 @@ Les tests E2E construisent l’application et la servent localement sur `127.0.0
 ## Fonctionnalités opérationnelles
 
 - Accueil immersif avec donut 3D animé, titre animé et parallaxes GSAP
+- Expérience 3D dédiée avec six saveurs GLB, transitions, scroll, macro, lévitation et glaçage interactif
 - Boutique avec 8 produits fictifs, recherche, catégories et tris
 - Fiches produit avec modèle 3D manipulable à la souris
 - Panier latéral et page panier persistants
@@ -74,9 +75,9 @@ Le backend doit recevoir les événements JSON, conserver la destinataire admini
 
 ## Modèles 3D
 
-Blender n’est pas disponible dans cet environnement. Les donuts sont donc de véritables modèles 3D procéduraux générés avec Three.js dans `src/components/products/Donut3D.tsx`. Aucun fichier Blender ou GLB n’est inclus.
+La page `/experience` utilise six vrais fichiers GLB générés avec Three.js dans `public/models/donuts/` : Strawberry Dream, Chocolate Explosion, Pistachio Cream, Cookies & Cream, Salted Caramel et Blueberry Fantasy. Les modèles comprennent une pâte organique, un glaçage indépendant, des coulures, des microbulles et des toppings géométriques.
 
-L’architecture permet de remplacer ces géométries par des exports GLB dans `public/models/donuts/` sans modifier les pages. Voir `public/models/donuts/README.md`.
+Le générateur web est `scripts/generate-donuts.mjs`. Un script Blender reproductible est également fourni dans `scripts/blender/`, mais Blender n’est pas disponible dans cet environnement : aucun fichier `.blend` ou rendu Cycles n’est inclus. Consultez `public/models/donuts/README.md` et `scripts/blender/README.md` pour les commandes et les limites exactes.
 
 ## Structure
 
@@ -84,6 +85,7 @@ L’architecture permet de remplacer ces géométries par des exports GLB dans `
 src/
   animations/
   components/
+    premium/
   data/
   hooks/
   pages/

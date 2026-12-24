@@ -4,6 +4,7 @@ import { Layout } from './components/layout/Layout';
 
 const HomePage = lazy(() => import('./pages/HomePage').then((module) => ({ default: module.HomePage })));
 const ShopPage = lazy(() => import('./pages/ShopPage').then((module) => ({ default: module.ShopPage })));
+const PremiumExperiencePage = lazy(() => import('./pages/PremiumExperiencePage').then((module) => ({ default: module.PremiumExperiencePage })));
 const ProductPage = lazy(() => import('./pages/ProductPage').then((module) => ({ default: module.ProductPage })));
 const CartPage = lazy(() => import('./pages/CartPage').then((module) => ({ default: module.CartPage })));
 const CheckoutPage = lazy(() => import('./pages/CheckoutPage').then((module) => ({ default: module.CheckoutPage })));
@@ -26,6 +27,7 @@ export default function App() {
         <Route element={<Layout />}>
           <Route index element={<HomePage />} />
           <Route path="boutique" element={<ShopPage />} />
+          <Route path="experience" element={<PremiumExperiencePage />} />
           <Route path="produit/:slug" element={<ProductPage />} />
           <Route path="panier" element={<CartPage />} />
           <Route path="checkout" element={<CheckoutPage />} />

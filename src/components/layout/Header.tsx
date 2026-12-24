@@ -26,12 +26,15 @@ export const Header = () => {
         <Link to="/" aria-label="RONDE NOIRE — Accueil">
           <Logo />
         </Link>
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Navigation principale">
+        <nav className="hidden items-center gap-5 lg:flex" aria-label="Navigation principale">
           <NavLink to="/" className={navClass} end>
             Accueil
           </NavLink>
           <NavLink to="/boutique" className={navClass}>
             Boutique
+          </NavLink>
+          <NavLink to="/experience" className={navClass}>
+            Expérience 3D
           </NavLink>
           <Link to="/#savoir-faire" className="text-sm font-semibold text-chocolate-black/70 transition hover:text-chocolate-milk">
             Savoir-faire
@@ -55,7 +58,7 @@ export const Header = () => {
           </button>
           <button
             type="button"
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-chocolate-black/15 md:hidden"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-chocolate-black/15 lg:hidden"
             onClick={() => setMenuOpen((open) => !open)}
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
@@ -68,7 +71,7 @@ export const Header = () => {
       <div
         id="mobile-navigation"
         className={cn(
-          'absolute left-0 right-0 top-full origin-top border-b border-chocolate-black/10 bg-cream px-5 py-6 shadow-soft transition duration-300 md:hidden',
+          'absolute left-0 right-0 top-full origin-top border-b border-chocolate-black/10 bg-cream px-5 py-6 shadow-soft transition duration-300 lg:hidden',
           menuOpen ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-3 opacity-0',
         )}
       >
@@ -76,6 +79,7 @@ export const Header = () => {
           {[
             { to: '/', label: 'Accueil' },
             { to: '/boutique', label: 'Boutique' },
+            { to: '/experience', label: 'Expérience 3D' },
             { to: '/#savoir-faire', label: 'Savoir-faire' },
             { to: '/contact', label: 'Contact' },
           ].map((item) => (

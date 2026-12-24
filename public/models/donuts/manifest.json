@@ -1,0 +1,50 @@
+[
+  {
+    "slug": "strawberry-dream",
+    "name": "Strawberry Dream",
+    "file": "strawberry-dream.glb",
+    "background": "#F6C6D2",
+    "generator": "Three.js procedural",
+    "blenderExport": false
+  },
+  {
+    "slug": "chocolate-explosion",
+    "name": "Chocolate Explosion",
+    "file": "chocolate-explosion.glb",
+    "background": "#6B3828",
+    "generator": "Three.js procedural",
+    "blenderExport": false
+  },
+  {
+    "slug": "pistachio-cream",
+    "name": "Pistachio Cream",
+    "file": "pistachio-cream.glb",
+    "background": "#DDE8CE",
+    "generator": "Three.js procedural",
+    "blenderExport": false
+  },
+  {
+    "slug": "cookies-cream",
+    "name": "Cookies & Cream",
+    "file": "cookies-cream.glb",
+    "background": "#E8D4B8",
+    "generator": "Three.js procedural",
+    "blenderExport": false
+  },
+  {
+    "slug": "salted-caramel",
+    "name": "Salted Caramel",
+    "file": "salted-caramel.glb",
+    "background": "#E8D4B8",
+    "generator": "Three.js procedural",
+    "blenderExport": false
+  },
+  {
+    "slug": "blueberry-fantasy",
+    "name": "Blueberry Fantasy",
+    "file": "blueberry-fantasy.glb",
+    "background": "#D9D5EE",
+    "generator": "Three.js procedural",
+    "blenderExport": false
+  }
+]
