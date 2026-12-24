@@ -73,3 +73,21 @@ test('le menu mobile navigue et la 404 répond correctement', async ({ page }) =
   await page.goto('/route-inexistante');
   await expect(page.getByRole('heading', { name: 'Ce donut a disparu.' })).toBeVisible();
 });
+
+test('l’accueil reste visible si WebGL est indisponible', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.addInitScript(() => {
+    const prototype = HTMLCanvasElement.prototype;
+    const original = prototype.getContext;
+    prototype.getContext = function (this: HTMLCanvasElement, type: string, ...args: unknown[]) {
+      if (type.includes('webgl')) return null;
+      return Reflect.apply(original, this, [type, ...args]);
+    } as typeof prototype.getContext;
+  });
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Découvrir nos donuts' })).toBeVisible();
+  await expect(page.getByTestId('donut-fallback').first()).toBeVisible();
+  expect(errors).toEqual([]);
+});
